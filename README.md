@@ -8,8 +8,8 @@ Tabular Q-Learning from scratch on two classic Gymnasium environments: **FrozenL
 
 Two end-to-end Q-Learning agents trained without any RL framework:
 
-1. **FrozenLake 8x8 (slippery)** — 64 discrete states, 4 actions. Optimistic Q-table initialization (Q=2.0) drives exploration without needing a long pure-random phase. Trained for 100,000 episodes.
-2. **MountainCar-v0** — 2D continuous state (position, velocity), 3 actions. State space is discretized into a 60x60 grid (3,600 cells). Trained for 50,000 episodes with epsilon and alpha decay schedules.
+1. **FrozenLake 8x8 (slippery)** : 64 discrete states, 4 actions. Optimistic Q-table initialization (Q=2.0) drives exploration without needing a long pure-random phase. Trained for 100,000 episodes.
+2. **MountainCar-v0** : 2D continuous state (position, velocity), 3 actions. State space is discretized into a 60x60 grid (3,600 cells). Trained for 50,000 episodes with epsilon and alpha decay schedules.
 
 Both agents are tested with rendered animations after training, and trained Q-tables are saved as `.pkl` for re-use.
 
