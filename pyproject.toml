@@ -1,0 +1,27 @@
+# This repo is currently notebook-only (`lab_rl.ipynb`, `prelab_rl.ipynb`).
+# The file sets up tooling now so that future Python modules and tests,
+# expected to land when the notebooks are refactored into `src/` (e.g. a
+# `train_frozen_lake.py` and `train_mountain_car.py` pair), have a stable
+# lint config from day 1.
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+# Exclude the lab notebooks from lint: they are the user-authored coursework
+# artefact and should not be modified by tooling. The lint config exists to
+# guard future Python modules extracted from the notebooks. `models/` holds
+# serialized Q-tables (.pkl) and has no Python sources.
+extend-exclude = ["assets", "models", ".venv", "*.ipynb"]
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "F",   # pyflakes
+    "W",   # pycodestyle warnings
+    "I",   # isort
+    "B",   # flake8-bugbear
+    "UP",  # pyupgrade
+]
+ignore = [
+    "E501",  # line too long (matplotlib viz code legitimately exceeds)
+]
